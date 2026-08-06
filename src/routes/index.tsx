@@ -13,7 +13,7 @@ import { AssistantChat } from "@/components/AssistantChat";
 import { SideDock } from "@/components/mahee/SideDock";
 import { useSmoothScroll } from "@/components/site/useSmoothScroll";
 import ClickSpark from "@/components/site/ClickSpark";
-import LightRays from "@/components/site/LightRays";
+import { HeroLight } from "@/components/site/HeroLight";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -49,25 +49,10 @@ export function Portfolio() {
   return (
     <ClickSpark sparkColor="#C8FF5E" sparkSize={9} sparkRadius={17} sparkCount={8} duration={420}>
       <Aurora />
-      {/* Light source. No z-index: as a positioned element it paints in DOM
-          order — above the body background and Aurora, below Nav/main which
-          come later. A negative z-index buried it behind the page background.
-          The shader attenuates hard toward the top (fragCoord.y is 0 at the
-          bottom in GL), so lightSpread stays tight to keep beams legible. */}
-      <div className="pointer-events-none fixed inset-0">
-        <LightRays
-          raysOrigin="top-center"
-          raysColor="#C8FF5E"
-          raysSpeed={0.9}
-          lightSpread={0.45}
-          rayLength={1.5}
-          fadeDistance={1.6}
-          followMouse
-          mouseInfluence={0.08}
-          noiseAmount={0.1}
-          distortion={0.04}
-        />
-      </div>
+      {/* Key light. No z-index: as a positioned element it paints in DOM order —
+          above the body background and Aurora, below Nav/main which come later.
+          HeroLight picks the WebGL shader or a static gradient by device. */}
+      <HeroLight />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[color:var(--accent-1)] focus:text-black focus:px-3 focus:py-2 focus:rounded-md"
