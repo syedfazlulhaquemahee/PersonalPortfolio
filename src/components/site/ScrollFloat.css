@@ -1,0 +1,14 @@
+/* react-bits ScrollFloat, reduced to the mechanic. Upstream also hardcodes
+   font-size / weight 900 / centred text on .scroll-float-text; those are
+   dropped so each heading keeps the site's own type scale via textClassName. */
+.scroll-float {
+  overflow: hidden;
+}
+
+.scroll-float-text {
+  display: inline-block;
+}
+
+.char {
+  display: inline-block;
+}

@@ -82,7 +82,6 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     });
   }, []);
 
-
   const progress = (scrollTop: number, start: number, end: number) => {
     if (scrollTop < start) return 0;
     if (scrollTop > end) return 1;
@@ -94,21 +93,17 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       ? (parseFloat(value) / 100) * h
       : parseFloat(String(value));
 
-  const offsetTop = (el: HTMLElement) =>
-    el.getBoundingClientRect().top + window.scrollY;
+  const offsetTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
 
   const measure = useCallback(() => {
     const cards = cardsRef.current;
     const m = metricsRef.current;
     m.vh = window.innerHeight;
     m.mobile =
-      window.matchMedia("(max-width: 767px)").matches ||
-      window.matchMedia("(hover: none)").matches;
+      window.matchMedia("(max-width: 767px)").matches || window.matchMedia("(hover: none)").matches;
     m.tops = cards.map((c) => offsetTop(c) - (c.__ssTranslate ?? 0));
     m.heights = cards.map((c) => c.offsetHeight);
-    const endEl = scrollerRef.current?.querySelector(
-      ".scroll-stack-end"
-    ) as HTMLElement | null;
+    const endEl = scrollerRef.current?.querySelector(".scroll-stack-end") as HTMLElement | null;
     m.endTop = endEl ? offsetTop(endEl) : 0;
   }, []);
 
@@ -217,9 +212,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     if (!root) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cards = Array.from(
-      root.querySelectorAll(".scroll-stack-card")
-    ) as HTMLElement[];
+    const cards = Array.from(root.querySelectorAll(".scroll-stack-card")) as HTMLElement[];
     cardsRef.current = cards;
     const cache = lastRef.current;
 

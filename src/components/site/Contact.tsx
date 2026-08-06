@@ -1,10 +1,21 @@
-import { ArrowUpRight, Mail, Linkedin, Github, Globe, FileDown, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  Linkedin,
+  Github,
+  Globe,
+  FileDown,
+  type LucideIcon,
+} from "lucide-react";
 import { Reveal, TextReveal } from "./Reveal";
 import { PaperPlane, WavyDivider } from "./Decor";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative py-24 md:py-36 hairline-t overflow-hidden">
+    // No bottom padding on the section: the footer below supplies the closing
+    // space, so the section's own pb was stacking on top of it and leaving a
+    // dead band under the copyright.
+    <section id="contact" className="relative pt-24 md:pt-36 pb-0 hairline-t overflow-hidden">
       <WavyDivider className="absolute inset-x-0 top-4 h-16 opacity-60" />
       <PaperPlane className="absolute right-6 md:right-16 top-24 h-20 w-20 md:h-28 md:w-28 opacity-70" />
       <div className="relative mx-auto max-w-6xl px-6 md:px-8">
@@ -13,14 +24,19 @@ export function Contact() {
         </Reveal>
 
         <h2 className="text-display mt-4 pb-2 text-[clamp(2.5rem,10vw,6rem)] leading-[1.02]">
-          <TextReveal as="span" delay={100}>Let's build</TextReveal>
+          <TextReveal as="span" delay={100}>
+            Let's build
+          </TextReveal>
           <br />
-          <TextReveal as="span" className="text-gradient" delay={500}>something real.</TextReveal>
+          <TextReveal as="span" className="text-gradient" delay={500}>
+            something real.
+          </TextReveal>
         </h2>
 
         <Reveal delay={180}>
           <p className="mt-8 text-lg text-[color:var(--ink-soft)] measure">
-            I'm looking for full-time software engineering roles. If you're hiring — or just want to talk shop — I'll reply the same day.
+            I'm looking for full-time software engineering roles. If you're hiring — or just want to
+            talk shop — I'll reply the same day.
           </p>
         </Reveal>
 
@@ -37,7 +53,6 @@ export function Contact() {
           </a>
         </Reveal>
 
-
         <Reveal delay={380}>
           <div className="mt-12 flex flex-wrap gap-4 text-mono">
             <Link href="https://linkedin.com/in/syedmahee" label="LinkedIn" icon={Linkedin} />
@@ -48,7 +63,9 @@ export function Contact() {
         </Reveal>
       </div>
 
-      <footer className="mx-auto max-w-6xl px-6 md:px-8 mt-32 pt-8 pb-24 md:pb-6 hairline-t flex flex-wrap items-center justify-between gap-4 text-mono text-[color:var(--ink-dim)]">
+      {/* pb-20 on phones keeps the copyright clear of the fixed SideDock, which
+          sits bottom-left and is ~60px tall there. Desktop needs far less. */}
+      <footer className="mx-auto max-w-6xl px-6 md:px-8 mt-20 md:mt-24 pt-8 pb-20 md:pb-10 hairline-t flex flex-wrap items-center justify-between gap-4 text-mono text-[color:var(--ink-dim)]">
         <span>© 2026 · SYED MAHEE</span>
       </footer>
     </section>

@@ -2,8 +2,7 @@ import { useEffect } from "react";
 
 const isTouchDevice = () =>
   typeof window !== "undefined" &&
-  (window.matchMedia("(pointer: coarse)").matches ||
-    "ontouchstart" in window);
+  (window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
 
 /**
  * Apple-style inertial smooth scrolling.
@@ -49,7 +48,7 @@ export function useSmoothScroll() {
 
       const onClick = (e: MouseEvent) => {
         const target = (e.target as HTMLElement | null)?.closest?.(
-          'a[href^="#"]'
+          'a[href^="#"]',
         ) as HTMLAnchorElement | null;
         if (!target) return;
         const hash = target.getAttribute("href");

@@ -95,11 +95,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Syed Mahee — Software Engineer & Founder" },
-      { name: "description", content: "Mahee's 3D Portfolio is an interactive personal website showcasing software engineer Syed Mahee's work." },
-      { property: "og:description", content: "Mahee's 3D Portfolio is an interactive personal website showcasing software engineer Syed Mahee's work." },
-      { name: "twitter:description", content: "Mahee's 3D Portfolio is an interactive personal website showcasing software engineer Syed Mahee's work." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b344153a-db2b-4900-b8e6-b39e3865f148/id-preview-028a274e--d58c74ff-a56e-48cf-99e2-3dc1e2bb6c29.lovable.app-1782854310778.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b344153a-db2b-4900-b8e6-b39e3865f148/id-preview-028a274e--d58c74ff-a56e-48cf-99e2-3dc1e2bb6c29.lovable.app-1782854310778.png" },
+      {
+        name: "description",
+        content:
+          "Mahee's 3D Portfolio is an interactive personal website showcasing software engineer Syed Mahee's work.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Mahee's 3D Portfolio is an interactive personal website showcasing software engineer Syed Mahee's work.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Mahee's 3D Portfolio is an interactive personal website showcasing software engineer Syed Mahee's work.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b344153a-db2b-4900-b8e6-b39e3865f148/id-preview-028a274e--d58c74ff-a56e-48cf-99e2-3dc1e2bb6c29.lovable.app-1782854310778.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b344153a-db2b-4900-b8e6-b39e3865f148/id-preview-028a274e--d58c74ff-a56e-48cf-99e2-3dc1e2bb6c29.lovable.app-1782854310778.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

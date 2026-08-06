@@ -3,6 +3,8 @@ import { Reveal } from "./Reveal";
 import { kb } from "@/data/knowledge-base";
 import { WavyDivider } from "./Decor";
 import ScrollStack, { ScrollStackItem } from "./ScrollStack";
+import SpotlightCard from "./SpotlightCard";
+import ScrollFloat from "./ScrollFloat";
 
 const LINKS: Record<string, string | undefined> = {
   Skairova: "https://skairova.com",
@@ -11,6 +13,13 @@ const LINKS: Record<string, string | undefined> = {
 
 const ACCENTS = ["#C8FF5E", "#7C5CFF", "#FF5EA0"];
 
+type Rgba = `rgba(${number}, ${number}, ${number}, ${number})`;
+const SPOTLIGHTS: Rgba[] = [
+  "rgba(200, 255, 94, 0.12)",
+  "rgba(124, 92, 255, 0.16)",
+  "rgba(255, 94, 160, 0.14)",
+];
+
 export function Projects() {
   return (
     <section id="projects" className="relative py-24 md:py-36 hairline-t overflow-hidden">
@@ -18,7 +27,9 @@ export function Projects() {
       <div className="relative mx-auto max-w-6xl px-6 md:px-8">
         <Reveal>
           <div className="text-mono">PROJECTS</div>
-          <h2 className="text-display mt-4 text-4xl md:text-6xl">Selected work.</h2>
+          <ScrollFloat containerClassName="mt-4" textClassName="text-display text-4xl md:text-6xl">
+            Selected work.
+          </ScrollFloat>
         </Reveal>
 
         <ScrollStack className="mt-14">
@@ -31,6 +42,7 @@ export function Projects() {
                 highlights={[...p.highlights]}
                 href={LINKS[p.name]}
                 accent={ACCENTS[i % ACCENTS.length]}
+                spotlight={SPOTLIGHTS[i % SPOTLIGHTS.length]}
               />
             </ScrollStackItem>
           ))}
@@ -41,7 +53,13 @@ export function Projects() {
 }
 
 function Card({
-  name, description, tech, highlights, href, accent,
+  name,
+  description,
+  tech,
+  highlights,
+  href,
+  accent,
+  spotlight,
 }: {
   name: string;
   description: string;
@@ -49,13 +67,14 @@ function Card({
   highlights: string[];
   href?: string;
   accent: string;
+  spotlight: Rgba;
 }) {
   const inner = (
-    <div
-      className="group relative isolate overflow-hidden rounded-[28px] border border-[color:var(--line)] p-6 md:p-10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] transition-colors duration-500 hover:border-[color:var(--accent-1)]/40 [clip-path:inset(0_round_28px)] [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
+    <SpotlightCard
+      spotlightColor={spotlight}
+      className="group isolate overflow-hidden rounded-[28px] border border-[color:var(--line)] p-6 md:p-10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] transition-colors duration-500 hover:border-[color:var(--accent-1)]/40 [clip-path:inset(0_round_28px)] [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
       style={{
-        background:
-          "linear-gradient(160deg, #14141a 0%, var(--bg-2) 45%, #0c0c11 100%)",
+        background: "linear-gradient(160deg, #14141a 0%, var(--bg-2) 45%, #0c0c11 100%)",
       }}
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] [clip-path:inset(0_round_28px)]">
@@ -92,12 +111,15 @@ function Card({
 
       <div className="relative z-10 mt-6 flex flex-wrap gap-2">
         {tech.map((t) => (
-          <span key={t} className="rounded-full border border-[color:var(--line)] px-3 py-1 text-xs text-[color:var(--ink-soft)]">
+          <span
+            key={t}
+            className="rounded-full border border-[color:var(--line)] px-3 py-1 text-xs text-[color:var(--ink-soft)]"
+          >
             {t}
           </span>
         ))}
       </div>
-    </div>
+    </SpotlightCard>
   );
 
   return href ? (

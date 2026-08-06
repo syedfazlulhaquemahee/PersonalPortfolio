@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ElementType, type ReactNode, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ElementType,
+  type ReactNode,
+  type CSSProperties,
+} from "react";
 
 type Variant = "fade-up" | "blur" | "mask" | "scale" | "tilt" | "slide-left" | "slide-right";
 
@@ -52,13 +59,21 @@ export function Reveal({
   };
 
   const hidden: Record<Variant, CSSProperties> = {
-    "fade-up":    { opacity: 0, transform: "translate3d(0, 22px, 0) scale(0.995)", filter: "blur(6px)" },
-    "blur":       { opacity: 0, transform: "translate3d(0, 12px, 0)", filter: "blur(12px)" },
-    "mask":       { opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translate3d(0, 8px, 0)" },
-    "scale":      { opacity: 0, transform: "scale(0.965)", filter: "blur(6px)" },
-    "tilt":       { opacity: 0, transform: "perspective(1200px) rotateX(10deg) translate3d(0, 18px, 0)", filter: "blur(6px)" },
+    "fade-up": {
+      opacity: 0,
+      transform: "translate3d(0, 22px, 0) scale(0.995)",
+      filter: "blur(6px)",
+    },
+    blur: { opacity: 0, transform: "translate3d(0, 12px, 0)", filter: "blur(12px)" },
+    mask: { opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translate3d(0, 8px, 0)" },
+    scale: { opacity: 0, transform: "scale(0.965)", filter: "blur(6px)" },
+    tilt: {
+      opacity: 0,
+      transform: "perspective(1200px) rotateX(10deg) translate3d(0, 18px, 0)",
+      filter: "blur(6px)",
+    },
     "slide-left": { opacity: 0, transform: "translate3d(-32px, 0, 0)", filter: "blur(6px)" },
-    "slide-right":{ opacity: 0, transform: "translate3d(32px, 0, 0)", filter: "blur(6px)" },
+    "slide-right": { opacity: 0, transform: "translate3d(32px, 0, 0)", filter: "blur(6px)" },
   };
 
   const shown: CSSProperties = {
@@ -124,7 +139,12 @@ export function TextReveal({
   const Comp = Tag as any;
 
   return (
-    <Comp ref={ref as any} className={className} aria-label={children} style={{ display: "inline-block" }}>
+    <Comp
+      ref={ref as any}
+      className={className}
+      aria-label={children}
+      style={{ display: "inline-block" }}
+    >
       {words.map((w, i) => {
         if (/^\s+$/.test(w)) return <span key={i}> </span>;
         return (
@@ -148,7 +168,9 @@ export function TextReveal({
             }}
           >
             <span
-              className={className.includes("text-gradient") ? "text-reveal-gradient-word" : undefined}
+              className={
+                className.includes("text-gradient") ? "text-reveal-gradient-word" : undefined
+              }
               style={{
                 display: "inline-block",
                 transform: visible ? "translate3d(0,0,0)" : "translate3d(0,108%,0)",
@@ -178,7 +200,11 @@ export function SectionDivider({ className = "" }: { className?: string }) {
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) { setVisible(true); io.disconnect(); }
+        for (const e of entries)
+          if (e.isIntersecting) {
+            setVisible(true);
+            io.disconnect();
+          }
       },
       { threshold: 0.4 },
     );

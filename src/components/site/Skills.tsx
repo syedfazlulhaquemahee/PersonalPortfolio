@@ -2,6 +2,8 @@ import { Reveal } from "./Reveal";
 import { kb } from "@/data/knowledge-base";
 import { OrbitRings } from "./Decor";
 import ScrollVelocity from "./ScrollVelocity";
+import SpotlightCard from "./SpotlightCard";
+import ScrollFloat from "./ScrollFloat";
 
 export function Skills() {
   const entries = Object.entries(kb.skills) as [string, readonly string[]][];
@@ -16,13 +18,18 @@ export function Skills() {
       <div className="relative mx-auto max-w-6xl px-6 md:px-8">
         <Reveal>
           <div className="text-mono">STACK</div>
-          <h2 className="text-display mt-4 text-4xl md:text-6xl">Tools I reach for.</h2>
+          <ScrollFloat containerClassName="mt-4" textClassName="text-display text-4xl md:text-6xl">
+            Tools I reach for.
+          </ScrollFloat>
         </Reveal>
 
         <div className="mt-16 grid md:grid-cols-2 gap-8">
           {entries.map(([category, list], i) => (
             <Reveal key={category} delay={i * 90} variant="scale">
-              <div className="glass rounded-2xl p-6">
+              <SpotlightCard
+                spotlightColor={i % 2 ? "rgba(124, 92, 255, 0.16)" : "rgba(200, 255, 94, 0.12)"}
+                className="glass h-full rounded-2xl p-6"
+              >
                 <div className="text-mono">{category}</div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {list.map((s) => (
@@ -34,7 +41,7 @@ export function Skills() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>

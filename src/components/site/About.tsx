@@ -14,21 +14,26 @@ export function About() {
           </h2>
         </Reveal>
 
-        <Reveal delay={150} variant="slide-right" className="md:col-span-8 space-y-6 text-[color:var(--ink-soft)] text-lg leading-relaxed">
+        <Reveal
+          delay={150}
+          variant="slide-right"
+          className="md:col-span-8 space-y-6 text-[color:var(--ink-soft)] text-lg leading-relaxed"
+        >
           <p>
             I graduated with a BSc in Computer Science (Software Engineering) from{" "}
-            <span className="text-[color:var(--ink)]">Adelphi University</span> in May 2026, and I've spent the last few years
-            shipping real software — a funded startup, an operations platform used across 100+ retail stores, a
-            university AI chatbot, and daily systems support for a 290-room hotel.
+            <span className="text-[color:var(--ink)]">Adelphi University</span> in May 2026, and
+            I've spent the last few years shipping real software — a funded startup, an operations
+            platform used across 100+ retail stores, a university AI chatbot, and daily systems
+            support for a 290-room hotel.
           </p>
           <p>
-            I like taking things from a blank editor to a live product. Architecture, backend, frontend, CI/CD,
-            deployment — I want the whole loop. And I care more about how a user feels using something than how
-            clever the internals look.
+            I like taking things from a blank editor to a live product. Architecture, backend,
+            frontend, CI/CD, deployment — I want the whole loop. And I care more about how a user
+            feels using something than how clever the internals look.
           </p>
           <p>
-            Right now I'm sharpening system design, distributed systems, and scale — because the products I want to build
-            over the next few years should reach millions of people.
+            Right now I'm sharpening system design, distributed systems, and scale — because the
+            products I want to build over the next few years should reach millions of people.
           </p>
         </Reveal>
       </div>

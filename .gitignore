@@ -25,6 +25,10 @@ dist-ssr
 .env.*
 !.env.example
 
+# Licensed stock source art (EPS/JPG). The site ships only the traced
+# public/work-illustration.svg; the raw sources stay local.
+Illustration/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

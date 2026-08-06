@@ -1,6 +1,8 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Reveal, TextReveal } from "./Reveal";
 import { CodeWindow } from "./Decor";
+import CountUp from "./CountUp";
+import Magnet from "./Magnet";
 
 export function Hero() {
   return (
@@ -54,21 +56,25 @@ export function Hero() {
 
             <Reveal delay={280}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  className="group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--primary-foreground)] transition-transform hover:-translate-y-0.5"
-                  style={{ background: "var(--accent-1)" }}
-                >
-                  See the work
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="/Syed_Mahee_Resume.pdf"
-                  download
-                  className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] glass hover:bg-white/5 transition-colors"
-                >
-                  Download résumé
-                </a>
+                <Magnet padding={70} magnetStrength={4}>
+                  <a
+                    href="#projects"
+                    className="group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--primary-foreground)] transition-transform hover:-translate-y-0.5"
+                    style={{ background: "var(--accent-1)" }}
+                  >
+                    See the work
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </Magnet>
+                <Magnet padding={70} magnetStrength={5}>
+                  <a
+                    href="/Syed_Mahee_Resume.pdf"
+                    download
+                    className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] glass hover:bg-white/5 transition-colors"
+                  >
+                    Download résumé
+                  </a>
+                </Magnet>
                 <a
                   href="mailto:mahisyed077@gmail.com"
                   className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--ink-soft)] hover:text-[color:var(--ink)] transition-colors"
@@ -86,10 +92,10 @@ export function Hero() {
 
         <Reveal delay={380}>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 hairline-t pt-7">
-            <Stat k="$25K" v="Angel raised for Skairova" />
-            <Stat k="15,000+" v="SKUs on Warehouse OS" />
-            <Stat k="290-room" v="Hotel PMS at Clarion" />
-            <Stat k="100+" v="Faculty supported @ Adelphi" />
+            <Stat to={25} prefix="$" suffix="K" v="Angel raised for Skairova" />
+            <Stat to={15000} separator="," suffix="+" v="SKUs on Warehouse OS" />
+            <Stat to={290} suffix="-room" v="Hotel PMS at Clarion" />
+            <Stat to={1000} separator="," suffix="+" v="Faculty supported @ Adelphi" />
           </div>
         </Reveal>
 
@@ -104,10 +110,26 @@ export function Hero() {
   );
 }
 
-function Stat({ k, v }: { k: string; v: string }) {
+function Stat({
+  to,
+  v,
+  prefix = "",
+  suffix = "",
+  separator = "",
+}: {
+  to: number;
+  v: string;
+  prefix?: string;
+  suffix?: string;
+  separator?: string;
+}) {
   return (
     <div>
-      <div className="text-display text-3xl md:text-4xl text-[color:var(--ink)]">{k}</div>
+      <div className="text-display text-3xl md:text-4xl text-[color:var(--ink)]">
+        {prefix}
+        <CountUp to={to} separator={separator} />
+        {suffix}
+      </div>
       <div className="mt-1 text-sm text-[color:var(--ink-soft)]">{v}</div>
     </div>
   );

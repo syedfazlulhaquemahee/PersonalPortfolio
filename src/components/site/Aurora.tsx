@@ -19,8 +19,7 @@ export function Aurora() {
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
           backgroundSize: "80px 80px",
-          maskImage:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0.7), transparent 70%)",
+          maskImage: "radial-gradient(ellipse at center, rgba(0,0,0,0.7), transparent 70%)",
         }}
       />
     </div>
