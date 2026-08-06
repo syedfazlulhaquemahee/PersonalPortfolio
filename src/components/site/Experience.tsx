@@ -16,7 +16,9 @@ export function Experience() {
   return (
     <section id="work" className="relative py-24 md:py-36 hairline-t overflow-hidden">
       <div className="relative mx-auto max-w-6xl px-6 md:px-8">
-        <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-12">
+        {/* Two columns at every breakpoint — the illustration always sits beside
+            the heading, never stacked beneath it. It shrinks on phones instead. */}
+        <div className="grid grid-cols-[1fr_auto] items-center gap-4 sm:gap-6 md:gap-12">
           <Reveal>
             <div className="text-mono">EXPERIENCE</div>
             <ScrollFloat
@@ -31,7 +33,7 @@ export function Experience() {
               Its fills carry --illu-ink / --illu-bg with the theme tokens as
               fallbacks, so it needs no filter — it is already drawn in palette
               colours. Square (1:1); the declared aspect prevents layout shift. */}
-          <Reveal delay={160} variant="scale" className="justify-self-center md:justify-self-end">
+          <Reveal delay={160} variant="scale" className="justify-self-end">
             <img
               src="/work-illustration.svg"
               alt=""
@@ -40,7 +42,7 @@ export function Experience() {
               height={2500}
               loading="lazy"
               decoding="async"
-              className="aspect-square w-44 opacity-85 sm:w-56 md:w-52 lg:w-72"
+              className="aspect-square w-24 shrink-0 opacity-85 sm:w-32 md:w-48 lg:w-72"
             />
           </Reveal>
         </div>

@@ -9,6 +9,12 @@
   display: inline-block;
 }
 
+/* Words stay intact; only real spaces are break opportunities. */
+.scroll-float-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .char {
   display: inline-block;
 }

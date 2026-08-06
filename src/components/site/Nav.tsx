@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 
 const LINKS = [
@@ -18,10 +19,23 @@ const MENU_ITEMS = LINKS.map((l) => ({
   link: l.href,
 }));
 
+/* Icons rather than names; the label stays as the accessible name and tooltip. */
 const MENU_SOCIALS = [
-  { label: "GitHub", link: "https://github.com/syedmahee" },
-  { label: "LinkedIn", link: "https://www.linkedin.com/in/syedmahee" },
-  { label: "Email", link: "mailto:mahisyed077@gmail.com" },
+  {
+    label: "GitHub",
+    link: "https://github.com/syedmahee",
+    icon: <Github className="size-5" />,
+  },
+  {
+    label: "LinkedIn",
+    link: "https://www.linkedin.com/in/syedmahee",
+    icon: <Linkedin className="size-5" />,
+  },
+  {
+    label: "Email",
+    link: "mailto:mahisyed077@gmail.com",
+    icon: <Mail className="size-5" />,
+  },
 ];
 
 export function Nav() {
@@ -41,7 +55,7 @@ export function Nav() {
           items={MENU_ITEMS}
           socialItems={MENU_SOCIALS}
           displaySocials
-          displayItemNumbering
+          displayItemNumbering={false}
           colors={["#17171C", "#0A0A0B"]}
           accentColor="#C8FF5E"
           menuButtonColor="#F5F5F0"

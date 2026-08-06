@@ -350,9 +350,35 @@
     width: 100%;
     left: 0;
     right: 0;
+    /* dvh tracks the shrinking/growing mobile browser chrome, so the panel
+       always covers the full screen; 100% can fall short mid-transition. */
+    height: 100dvh;
   }
 
   .staggered-menu-wrapper[data-open] .sm-logo-img {
     filter: invert(100%);
   }
+}
+
+/* Icon variant of the social links: circular targets instead of text labels. */
+.sm-socials-link--icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(245, 245, 240, 0.14);
+  border-radius: 999px;
+  padding: 0;
+  color: var(--ink, #F5F5F0);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.sm-socials-link--icon:hover {
+  border-color: var(--sm-accent, #C8FF5E);
+  color: var(--sm-accent, #C8FF5E);
+}
+.sm-socials-link--icon::before,
+.sm-socials-link--icon::after {
+  display: none;
 }

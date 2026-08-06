@@ -31,13 +31,25 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
 }) => {
   const containerRef = useRef<HTMLHeadingElement>(null);
 
+  // Changed from upstream: characters are grouped into word spans. Each char is
+  // an inline-block for the animation, which otherwise lets the browser break a
+  // line between any two letters ("Work h / istory." at 320px). Words are
+  // nowrap, so lines can only break at real spaces. gsap still targets .char.
   const splitText = useMemo(() => {
     const text = typeof children === "string" ? children : "";
-    return text.split("").map((char, index) => (
-      <span className="char" key={index}>
-        {char === " " ? "\u00A0" : char}
-      </span>
-    ));
+    return text.split(/(\s+)/).map((chunk, i) =>
+      /^\s+$/.test(chunk) ? (
+        <span key={`sp-${i}`}> </span>
+      ) : (
+        <span className="scroll-float-word" key={`w-${i}`}>
+          {chunk.split("").map((char, j) => (
+            <span className="char" key={j}>
+              {char}
+            </span>
+          ))}
+        </span>
+      ),
+    );
   }, [children]);
 
   useEffect(() => {

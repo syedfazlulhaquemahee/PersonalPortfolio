@@ -12,6 +12,9 @@ export interface StaggeredMenuItem {
 export interface StaggeredMenuSocialItem {
   label: string;
   link: string;
+  /** Added: render an icon instead of the text label. The label is still used
+   *  as the accessible name and tooltip. */
+  icon?: React.ReactNode;
 }
 
 export interface StaggeredMenuProps {
@@ -380,6 +383,40 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     }
   }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
 
+  /* Added: lock the page while the panel is open. `overflow: hidden` alone is
+     unreliable on iOS Safari, so the body is pinned with position:fixed at a
+     negative offset and the scroll position is restored on close. */
+  React.useEffect(() => {
+    if (!open) return;
+    const { body } = document;
+    const scrollY = window.scrollY;
+    const prev = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
+    return () => {
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.left = prev.left;
+      body.style.right = prev.right;
+      body.style.width = prev.width;
+      body.style.overflow = prev.overflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [open]);
+
   React.useEffect(() => {
     if (!closeOnClickAway || !open) return;
 
@@ -504,10 +541,12 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                       href={s.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="sm-socials-link"
+                      className={`sm-socials-link${s.icon ? " sm-socials-link--icon" : ""}`}
                       onClick={closeMenu}
+                      aria-label={s.label}
+                      title={s.label}
                     >
-                      {s.label}
+                      {s.icon ?? s.label}
                     </a>
                   </li>
                 ))}
