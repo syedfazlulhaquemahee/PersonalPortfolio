@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="Skairova">
+  <defs>
+    <linearGradient id="sk-g" x1="18" y1="14" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C5CFF"/>
+      <stop offset="55%" stop-color="#5EC8FF"/>
+      <stop offset="100%" stop-color="#C8FF5E"/>
+    </linearGradient>
+    <linearGradient id="sk-trail" x1="20" y1="76" x2="78" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FF5E" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#C8FF5E" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Orbit: the arc the route is flown along. -->
+  <circle cx="48" cy="48" r="41" stroke="url(#sk-g)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5 7"/>
+
+  <!-- The S spine, drawn as one continuous stroke so it reads as a flight path. -->
+  <path
+    d="M66 29C66 18.5 30 17 30 33.5C30 47.5 66 48.5 66 62.5C66 79 30 77.5 30 67"
+    stroke="url(#sk-g)"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+
+  <!-- Vapour trail lifting off the top of the S. -->
+  <path d="M62 22.5L82 13" stroke="url(#sk-trail)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="83" cy="12.5" r="4.5" fill="#C8FF5E"/>
+</svg>

@@ -71,6 +71,12 @@ export const kb = {
         "Generates operational reports covering occupancy, room inventory, arrivals/departures, and performance metrics.",
         "Analyzes occupancy, ADR, and room inventory data to support revenue management decisions.",
       ],
+      // Pulled from the details above so the numbers can be scanned, not read.
+      metrics: [
+        { value: "290", label: "Rooms supported" },
+        { value: "20–30+", label: "Weekly issues resolved" },
+        { value: "30+", label: "Staff trained" },
+      ],
     },
     {
       role: "Software Engineer",
@@ -84,6 +90,11 @@ export const kb = {
         "Led the end-to-end SDLC: architecture, backend/frontend engineering, API design, testing, CI/CD, deployment, performance optimization.",
         "Secured $25,000 in angel investment; owns product roadmap, technical architecture, and go-to-market strategy while managing investor relations.",
       ],
+      metrics: [
+        { value: "$25K", label: "Angel investment raised" },
+        { value: "5+", label: "Travel & payment APIs" },
+        { value: "100%", label: "SDLC ownership" },
+      ],
     },
     {
       role: "Technologist",
@@ -96,6 +107,11 @@ export const kb = {
         "Developed and enhanced Adele, Adelphi University's AI chatbot, improving AI-assisted support capabilities and optimizing the overall experience for students and faculty.",
         "Produced technical documentation, knowledge-base articles, and faculty training materials to accelerate technology adoption.",
       ],
+      metrics: [
+        { value: "1,000+", label: "Faculty & staff supported" },
+        { value: "4+", label: "Enterprise platforms" },
+        { value: "Adele", label: "AI chatbot developed" },
+      ],
     },
     {
       role: "Academic Supervisor & CS Tutor",
@@ -106,6 +122,11 @@ export const kb = {
         "Mentored 30+ neurodiverse Computer Science students while supervising 10 peer coaches.",
         "Developed an automated report management system that monitored email submissions, organized reports, and streamlined the review process, reducing administrative workload.",
         "Managed and reviewed 100+ weekly coaching reports, ensuring quality, consistency, and timely program operations.",
+      ],
+      metrics: [
+        { value: "30+", label: "Students mentored" },
+        { value: "10", label: "Peer coaches supervised" },
+        { value: "100+", label: "Weekly reports reviewed" },
       ],
     },
   ],

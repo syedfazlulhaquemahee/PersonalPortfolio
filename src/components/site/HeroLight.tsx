@@ -50,6 +50,11 @@ export function HeroLight() {
 
   return (
     <div className="pointer-events-none fixed inset-0" aria-hidden>
+      {/* The shader runs per pixel over the whole viewport every frame, and
+          measured as roughly half the frame budget while scrolling. dprCap is
+          the biggest lever — 1 instead of 2 is a quarter of the fragment work
+          on a retina display — and the noise/distortion terms are extra
+          per-pixel maths for detail that is barely visible at this opacity. */}
       <LightRays
         raysOrigin="top-center"
         raysColor="#C8FF5E"
@@ -59,8 +64,9 @@ export function HeroLight() {
         fadeDistance={1.6}
         followMouse
         mouseInfluence={0.08}
-        noiseAmount={0.1}
-        distortion={0.04}
+        noiseAmount={0}
+        distortion={0}
+        dprCap={1}
       />
     </div>
   );

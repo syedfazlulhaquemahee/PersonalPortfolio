@@ -5,6 +5,15 @@ import ScrollStack, { ScrollStackItem } from "./ScrollStack";
 import SpotlightCard from "./SpotlightCard";
 import ScrollFloat from "./ScrollFloat";
 
+/* Brand marks per employer. Bridges to Adelphi is an Adelphi programme, so it
+   carries the same university lettermark. Skairova's is an original mark. */
+const LOGOS: Record<string, string | undefined> = {
+  "Clarion Hotel": "/logos/clarion.png",
+  Skairova: "/logos/skairova.svg",
+  "Adelphi University": "/logos/adelphi.svg",
+  "Bridges to Adelphi": "/logos/adelphi.svg",
+};
+
 const LINKS: Record<string, string | undefined> = {
   Skairova: "https://www.skairova.com",
   "Adelphi University": "https://www.adelphi.edu/fcpe/",
@@ -14,7 +23,7 @@ const LINKS: Record<string, string | undefined> = {
 
 export function Experience() {
   return (
-    <section id="work" className="relative py-24 md:py-36 hairline-t overflow-hidden">
+    <section id="work" className="relative py-24 md:py-36 hairline-t overflow-x-clip">
       <div className="relative mx-auto max-w-6xl px-6 md:px-8">
         {/* Two columns at every breakpoint — the illustration always sits beside
             the heading, never stacked beneath it. It shrinks on phones instead. */}
@@ -56,7 +65,9 @@ export function Experience() {
                 dates={e.dates}
                 location={e.location}
                 details={e.details}
+                metrics={"metrics" in e ? e.metrics : []}
                 href={LINKS[e.company]}
+                logo={LOGOS[e.company]}
                 accent={ACCENTS[i % ACCENTS.length]}
                 spotlight={SPOTLIGHTS[i % SPOTLIGHTS.length]}
               />
@@ -86,7 +97,9 @@ function Card({
   dates,
   location,
   details,
+  metrics = [],
   href,
+  logo,
   accent,
   spotlight,
 }: {
@@ -95,7 +108,9 @@ function Card({
   dates: string;
   location: string;
   details: readonly string[];
+  metrics?: readonly { value: string; label: string }[];
   href?: string;
+  logo?: string;
   accent: string;
   spotlight: Rgba;
 }) {
@@ -115,6 +130,27 @@ function Card({
           className="absolute -top-24 -right-24 h-64 w-64 rounded-full blur-3xl opacity-25 transition-opacity duration-500 group-hover:opacity-50"
           style={{ background: accent }}
         />
+        {/* Initial as a watermark only when there is no brand mark to show. */}
+        {!logo && (
+          <div
+            aria-hidden
+            className="text-display absolute -bottom-10 right-4 select-none text-[11rem] leading-none opacity-[0.05] md:text-[15rem]"
+            style={{ color: accent }}
+          >
+            {company.charAt(0)}
+          </div>
+        )}
+        {/* Fine grid, masked to the top-right, to give the surface some texture. */}
+        <div
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+            maskImage: "radial-gradient(ellipse at 85% 0%, rgba(0,0,0,0.9), transparent 62%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 85% 0%, rgba(0,0,0,0.9), transparent 62%)",
+          }}
+        />
       </div>
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px"
@@ -122,8 +158,19 @@ function Card({
       />
 
       <div className="relative z-10 flex items-start justify-between gap-4">
-        <div className="text-mono" style={{ color: accent }}>
-          {dates}
+        <div className="flex items-center gap-3">
+          {logo && (
+            <img
+              src={logo}
+              alt={`${company} logo`}
+              loading="lazy"
+              decoding="async"
+              className="size-11 shrink-0 rounded-xl object-contain md:size-12"
+            />
+          )}
+          <div className="text-mono" style={{ color: accent }}>
+            {dates}
+          </div>
         </div>
 
         {/* Phone only: the plus rotates 45° into an × while the details open. */}
@@ -181,14 +228,39 @@ function Card({
         }`}
       >
         <div className="overflow-hidden">
-          <ul className="mt-6 space-y-3 text-[color:var(--ink-soft)] measure">
-            {details.map((d, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="mt-2 h-1 w-3 shrink-0" style={{ background: accent }} />
-                <span>{d}</span>
-              </li>
-            ))}
-          </ul>
+          {/* Bullets left, metrics rail right. The rail fills what used to be a
+              dead third of every card on wide screens. */}
+          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
+            <ul className="space-y-3 text-[color:var(--ink-soft)]">
+              {details.map((d, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="mt-2 h-1 w-3 shrink-0" style={{ background: accent }} />
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+
+            {metrics.length > 0 && (
+              <div
+                className="grid grid-cols-3 gap-5 border-t pt-6 lg:w-56 lg:grid-cols-1 lg:gap-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0"
+                style={{ borderColor: "var(--line)" }}
+              >
+                {metrics.map((m) => (
+                  <div key={m.label}>
+                    <div
+                      className="text-display text-2xl leading-none md:text-3xl"
+                      style={{ color: accent }}
+                    >
+                      {m.value}
+                    </div>
+                    <div className="text-mono mt-2 text-[10px] leading-snug text-[color:var(--ink-dim)]">
+                      {m.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </SpotlightCard>

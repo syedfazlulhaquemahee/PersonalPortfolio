@@ -25,6 +25,9 @@ interface LightRaysProps {
   mouseInfluence?: number;
   noiseAmount?: number;
   distortion?: number;
+  /** ceiling on devicePixelRatio. The shader is per-pixel, so this is the
+   *  single biggest cost lever. */
+  dprCap?: number;
   className?: string;
 }
 
@@ -97,6 +100,7 @@ const LightRays: React.FC<LightRaysProps> = ({
   mouseInfluence = 0.1,
   noiseAmount = 0.0,
   distortion = 0.0,
+  dprCap = 2,
   className = "",
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -147,7 +151,7 @@ const LightRays: React.FC<LightRaysProps> = ({
       if (!containerRef.current) return;
 
       const renderer = new Renderer({
-        dpr: Math.min(window.devicePixelRatio, 2),
+        dpr: Math.min(window.devicePixelRatio, dprCap),
         alpha: true,
       });
       rendererRef.current = renderer;
@@ -296,7 +300,7 @@ void main() {
       const updatePlacement = () => {
         if (!containerRef.current || !renderer) return;
 
-        renderer.dpr = Math.min(window.devicePixelRatio, 2);
+        renderer.dpr = Math.min(window.devicePixelRatio, dprCap);
 
         const { clientWidth: wCSS, clientHeight: hCSS } = containerRef.current;
         renderer.setSize(wCSS, hCSS);

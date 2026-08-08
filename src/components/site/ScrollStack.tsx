@@ -65,22 +65,8 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     heights: number[];
     endTop: number;
     vh: number;
-    mobile: boolean;
-  }>({ tops: [], heights: [], endTop: 0, vh: 0, mobile: false });
+  }>({ tops: [], heights: [], endTop: 0, vh: 0 });
   const lastScrollRef = useRef(-1);
-
-  const applyMobileStack = useCallback(() => {
-    // Mobile: fully static, non-overlapping cards in normal document flow.
-    cardsRef.current.forEach((card) => {
-      card.style.position = "static";
-      card.style.top = "";
-      card.style.zIndex = "";
-      card.style.transform = "none";
-      card.style.filter = "";
-      card.style.willChange = "auto";
-      card.__ssTranslate = 0;
-    });
-  }, []);
 
   const progress = (scrollTop: number, start: number, end: number) => {
     if (scrollTop < start) return 0;
@@ -99,8 +85,6 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     const cards = cardsRef.current;
     const m = metricsRef.current;
     m.vh = window.innerHeight;
-    m.mobile =
-      window.matchMedia("(max-width: 767px)").matches || window.matchMedia("(hover: none)").matches;
     m.tops = cards.map((c) => offsetTop(c) - (c.__ssTranslate ?? 0));
     m.heights = cards.map((c) => c.offsetHeight);
     const endEl = scrollerRef.current?.querySelector(".scroll-stack-end") as HTMLElement | null;
@@ -111,10 +95,10 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     const cards = cardsRef.current;
     if (!cards.length) return;
 
-    // Touch scrolling is composited separately from JavaScript. Moving the
-    // cards with scrollY on every frame makes them visibly lag and shake on
-    // phones, so mobile uses native sticky positioning instead.
-    if (metricsRef.current.mobile) return;
+    // No mobile branch. Positioning is native sticky, so there is no scroll
+    // compensation to lag behind touch; and the scale/dim recede measured free
+    // on phones (59.9fps, 0 janky at 6x throttle) because the cards are ~193px
+    // there against 544px on desktop, so far less area re-rasterises.
 
     const scrollTop = window.scrollY;
     if (Math.abs(scrollTop - lastScrollRef.current) < 0.5) return;
@@ -124,17 +108,19 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     const containerHeight = m.vh;
     const stackPositionPx = pct(stackPosition, containerHeight);
     const scaleEndPositionPx = pct(scaleEndPosition, containerHeight);
-    const blurPx = blurAmount;
 
     const pinOffsets = cards.map((_, i) => {
       const h = m.heights[i] * (baseScale + i * itemScale);
       return Math.min(stackPositionPx, containerHeight - 16 - h);
     });
 
+    // Scroll offset at which card n comes to rest on the stack.
+    const pinPoint = (n: number) => m.tops[n] - pinOffsets[n] - itemStackDistance * n;
+
     // Determine the currently focused (top) card once per frame.
     let topCardIndex = 0;
     for (let j = 0; j < cards.length; j++) {
-      if (scrollTop >= m.tops[j] - pinOffsets[j] - itemStackDistance * j) {
+      if (scrollTop >= pinPoint(j)) {
         topCardIndex = j;
       }
     }
@@ -145,55 +131,55 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       const cardTop = m.tops[i];
       const stackPx = pinOffsets[i];
 
-      const triggerStart = cardTop - stackPx - itemStackDistance * i;
-      const triggerEnd = cardTop - scaleEndPositionPx;
-      const pinStart = triggerStart;
-      const pinEnd = m.endTop - containerHeight / 2;
+      // A card recedes across the whole run-up of the next card, rather than a
+      // ~76px window at its own pin point. That is what makes the stacking read
+      // as an animation: the card behind shrinks and dims steadily as the next
+      // one travels up to cover it.
+      const isLast = i === cards.length - 1;
+      const triggerStart = pinPoint(i);
+      const triggerEnd = isLast ? cardTop - scaleEndPositionPx : pinPoint(i + 1);
 
-      const scaleProgress = progress(scrollTop, triggerStart, triggerEnd);
+      const scaleProgress = isLast ? 0 : progress(scrollTop, triggerStart, triggerEnd);
       const targetScale = baseScale + i * itemScale;
       const scale = 1 - scaleProgress * (1 - targetScale);
       const rotation = rotationAmount ? i * rotationAmount * scaleProgress : 0;
 
-      const depth = i < topCardIndex ? topCardIndex - i : 0;
-      const blur = depth * blurPx;
-      const dim = depth ? Math.max(0.45, 1 - depth * 0.22) : 1;
-
-      let translateY = 0;
-      if (scrollTop >= pinStart && scrollTop <= pinEnd) {
-        translateY = scrollTop - cardTop + stackPx + itemStackDistance * i;
-      } else if (scrollTop > pinEnd) {
-        translateY = pinEnd - cardTop + stackPx + itemStackDistance * i;
-      }
+      // Dim continuously through the active transition, then in whole steps for
+      // cards deeper in the stack (which are largely covered anyway). Depth used
+      // to drive a per-frame blur() on up to three cards at once, repainting the
+      // whole stack every frame; brightness alone reads the same for far less.
+      const deeper = Math.max(0, topCardIndex - i - 1);
+      const dim = Math.max(0.55, 1 - 0.16 * (scaleProgress + deeper));
 
       const next = {
-        translateY: Math.round(translateY * 10) / 10,
-        scale: Math.round(scale * 1000) / 1000,
+        translateY: 0,
+        // Quantised to 1/400. Scaling re-rasterises the card's text, so the
+        // cost tracks the number of distinct scale values, not the range —
+        // 1/1000 produced ~140 re-rasters across a recede for sub-pixel gain.
+        scale: Math.round(scale * 400) / 400,
         rotation: Math.round(rotation * 100) / 100,
-        blur: Math.round(blur * 100) / 100,
+        blur: 0,
         dim: Math.round(dim * 100) / 100,
       };
 
       const prev = lastRef.current.get(i);
       const changed =
         !prev ||
-        Math.abs(prev.translateY - next.translateY) > 0.1 ||
-        Math.abs(prev.scale - next.scale) > 0.001 ||
+        Math.abs(prev.scale - next.scale) > 0.002 ||
         Math.abs(prev.rotation - next.rotation) > 0.1 ||
-        Math.abs(prev.blur - next.blur) > 0.1 ||
         Math.abs(prev.dim - next.dim) > 0.01;
 
       if (changed) {
-        card.style.transform = `translate3d(0, ${next.translateY}px, 0) scale(${next.scale})${
+        // No translate: sticky owns the position. Scale and brightness are
+        // both compositor-friendly, and a one-frame error in either is
+        // invisible — unlike a one-frame error in position. A veil overlay was
+        // tried instead of the filter and measured slower: an extra composited
+        // layer per card costs more than the repaint it avoided.
+        card.style.transform = `scale(${next.scale})${
           next.rotation ? ` rotate(${next.rotation}deg)` : ""
         }`;
-        card.style.filter =
-          next.blur > 0
-            ? `blur(${next.blur}px) brightness(${next.dim})`
-            : next.dim < 1
-              ? `brightness(${next.dim})`
-              : "";
-        card.__ssTranslate = next.translateY;
+        card.style.filter = next.dim < 1 ? `brightness(${next.dim})` : "";
+        card.__ssTranslate = 0;
         lastRef.current.set(i, next);
       }
     }
@@ -217,11 +203,62 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     const cache = lastRef.current;
 
     cards.forEach((card, i) => {
-      if (i < cards.length - 1) card.style.marginBottom = `${itemDistance}px`;
       card.style.transformOrigin = "top center";
       card.style.backfaceVisibility = "hidden";
-      card.style.willChange = "transform, filter";
+      card.style.willChange = "transform";
+      // Position is handled by native sticky, not by JS. Compensating scroll
+      // with a per-frame translate made every pinned card shudder whenever the
+      // JS scroll value and the compositor's paint offset disagreed by a frame
+      // — which is constant under Lenis. The compositor pins these for free.
+      card.style.position = "sticky";
+      card.style.top = `${pct(stackPosition, window.innerHeight) + i * itemStackDistance}px`;
+      card.style.zIndex = String(10 + i);
     });
+
+    // A sticky element only sticks while its containing block is still in view.
+    // The last card had nothing but a 1px marker after it, so it had no range to
+    // stick in and scrolled straight past the stack. This trailing space is what
+    // it (and the cards under it) pin against.
+    // A sticky card unsticks when its container's bottom edge reaches it, and
+    // that moment depends on the card's own height. With cards of 544/544/504/
+    // 470px the stack came apart on release: the shorter ones aligned to the
+    // container bottom and shot up while the last card was still pinned, which
+    // read as the last card dragging behind and then lurching after them.
+    // Equal heights make them leave as one.
+    const equalizeHeights = () => {
+      cards.forEach((c) => (c.style.minHeight = ""));
+      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => (c.style.minHeight = `${tallest}px`));
+    };
+    equalizeHeights();
+
+    // itemDistance is tuned for desktop cards. A flat 80px between 193px phone
+    // cards is 41% of the card, against 15% on desktop, so the stack read as
+    // mostly empty space there. Sizing the gap from the card keeps the rhythm
+    // the same at every viewport.
+    const applyGaps = () => {
+      const h = cards[0]?.offsetHeight ?? 0;
+      const gap = Math.max(20, Math.min(itemDistance, Math.round(h * 0.18)));
+      cards.forEach((c, i) => {
+        c.style.marginBottom = i < cards.length - 1 ? `${gap}px` : "";
+      });
+    };
+    applyGaps();
+
+    const endEl = root.querySelector(".scroll-stack-end") as HTMLElement | null;
+    const sizeEnd = () => {
+      if (!endEl) return;
+      //
+      // On desktop this is what the last card pins against. It is a direct
+      // trade-off: the hold the last card gets is roughly this height. Too
+      // little and the stack is still being evicted while the last card is
+      // arriving, so it never settles; too much and the scroll that follows is
+      // dead — the stack is pinned with nothing below it, which reads as the
+      // page freezing. A third of a viewport is long enough to register the
+      // completed stack and short enough not to stall.
+      endEl.style.height = `${Math.round(window.innerHeight * 0.34)}px`;
+    };
+    sizeEnd();
 
     const resetCards = () => {
       cards.forEach((c) => {
@@ -231,6 +268,8 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         c.style.top = "";
         c.style.zIndex = "";
         c.style.willChange = "transform, filter";
+        c.style.minHeight = "";
+        c.style.marginBottom = "";
         c.__ssTranslate = 0;
       });
       cache.clear();
@@ -239,19 +278,19 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     if (reduced) return;
 
     measure();
-    if (metricsRef.current.mobile) applyMobileStack();
 
     const onResize = () => {
       resetCards();
+      equalizeHeights();
+      applyGaps();
+      sizeEnd();
       lastScrollRef.current = -1;
       measure();
-      if (metricsRef.current.mobile) applyMobileStack();
     };
     window.addEventListener("resize", onResize);
     const ro = new ResizeObserver(() => {
       lastScrollRef.current = -1;
       measure();
-      if (metricsRef.current.mobile) applyMobileStack();
     });
     ro.observe(root);
 
@@ -268,7 +307,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       resetCards();
       cardsRef.current = [];
     };
-  }, [applyMobileStack, itemDistance, measure, update]);
+  }, [itemDistance, measure, update]);
 
   return (
     <div ref={scrollerRef} className={`relative w-full ${className}`.trim()}>

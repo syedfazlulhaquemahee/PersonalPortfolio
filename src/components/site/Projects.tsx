@@ -22,7 +22,7 @@ const SPOTLIGHTS: Rgba[] = [
 
 export function Projects() {
   return (
-    <section id="projects" className="relative py-24 md:py-36 hairline-t overflow-hidden">
+    <section id="projects" className="relative py-24 md:py-36 hairline-t overflow-x-clip">
       <WavyDivider className="absolute inset-x-0 top-8 h-20 opacity-70" />
       <div className="relative mx-auto max-w-6xl px-6 md:px-8">
         <Reveal>
